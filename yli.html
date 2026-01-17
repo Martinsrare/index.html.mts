@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Mensagem</title>
+
+  <style>
+    body {
+      text-align: center;
+      margin-top: 100px;
+      font-family: Arial;
+      overflow: hidden;
+    }
+
+    #mensagem {
+      font-size: 24px;
+      color: red;
+      display: none;
+    }
+
+    .coracao {
+      position: absolute;
+      color: red;
+      font-size: 20px;
+      animation: cair 5s linear infinite;
+    }
+
+    @keyframes cair {
+      0% {
+        top: -10%;
+        opacity: 1;
+      }
+      100% {
+        top: 110%;
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <button onclick="mostrarMensagem()">Clique aqui 💌</button>
+
+  <p id="mensagem"> mae, eu te amo  ❤️</p>
+
+  <script>
+    function mostrarMensagem() {
+      document.getElementById("mensagem").style.display = "block";
+
+      // cria vários corações
+      for (let i = 0; i < 20; i++) {
+        criarCoracao();
+      }
+    }
+
+    function criarCoracao() {
+      const coracao = document.createElement("div");
+      coracao.innerHTML = "❤️";
+      coracao.className = "coracao";
+
+      coracao.style.left = Math.random() * 100 + "vw";
+      coracao.style.animationDuration = (Math.random() * 3 + 2) + "s";
+
+      document.body.appendChild(coracao);
+
+      // remove depois de cair
+      setTimeout(() => {
+        coracao.remove();
+      }, 5000);
+    }
+  </script>
+
+</body>
+</html>
